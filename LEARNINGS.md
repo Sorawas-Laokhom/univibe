@@ -38,3 +38,9 @@
 - **สาเหตุ:** `ports: "5432:5432"` ไม่ระบุ IP Docker จึงผูกกับทุก network interface ของเครื่อง
 - **วิธีแก้:** เปลี่ยนเป็น `"127.0.0.1:5432:5432"` ให้รับเฉพาะ localhost
 - **บทเรียน:** อ่าน output ของ `docker compose ps` ให้ครบ ทุกพอร์ตที่เปิดคือช่องทางเข้าระบบ ตอนพัฒนาเปิดแค่เท่าที่จำเป็น
+
+## 7. Prisma `DateTime` เป็น timestamp ไม่มี time zone
+- **อาการ:** `migration.sql` สร้างคอลัมน์เป็น `TIMESTAMP(3)` ไม่ใช่ `TIMESTAMPTZ`
+- **สาเหตุ:** ค่า default ของ Prisma บน PostgreSQL คือ `timestamp without time zone`
+- **วิธีแก้:** ใส่ `@db.Timestamptz(3)` ให้ทุก `DateTime` แล้วสร้าง migration ใหม่ `use_timestamptz` (ไม่แก้ migration เดิม)
+- **บทเรียน:** อ่าน SQL ที่ ORM สร้างทุกครั้ง อย่าเชื่อว่ามันทำตามที่คิด; migration ที่รันแล้วเป็นประวัติ แก้โดยเพิ่ม migration ใหม่

@@ -24,7 +24,7 @@ model User {
   passwordHash String
   name         String
   role         Role     @default(ORGANIZER)
-  createdAt    DateTime @default(now())
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
   events       Event[]
 }
 
@@ -32,8 +32,8 @@ model Event {
   id            Int         @id @default(autoincrement())
   title         String
   description   String
-  startAt       DateTime
-  endAt         DateTime?
+  startAt       DateTime    @db.Timestamptz(3)
+  endAt         DateTime?   @db.Timestamptz(3)
   location      String
   category      String
   organizerName String
@@ -46,8 +46,8 @@ model Event {
   reviewNote    String?
   submittedById String
   submittedBy   User        @relation(fields: [submittedById], references: [id])
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
+  createdAt     DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime    @updatedAt @db.Timestamptz(3)
 
   @@index([status, startAt])
   @@index([category])

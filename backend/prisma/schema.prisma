@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ORGANIZER
+  ADMIN
+}
+
+enum EventStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(ORGANIZER)
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  events       Event[]
+}
+
+model Event {
+  id            Int         @id @default(autoincrement())
+  title         String
+  description   String
+  startAt       DateTime    @db.Timestamptz(3)
+  endAt         DateTime?   @db.Timestamptz(3)
+  location      String
+  category      String
+  organizerName String
+  participate   String?
+  dressCode     String?
+  evLink        String?
+  socialMedia   String?
+  imageUrl      String?
+  status        EventStatus @default(PENDING)
+  reviewNote    String?
+  submittedById String
+  submittedBy   User        @relation(fields: [submittedById], references: [id])
+  createdAt     DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime    @updatedAt @db.Timestamptz(3)
+
+  @@index([status, startAt])
+  @@index([category])
+}

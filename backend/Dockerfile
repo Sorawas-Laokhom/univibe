@@ -6,6 +6,7 @@ RUN apt-get update -y \
 
 WORKDIR /app
 ENV NODE_ENV=production
+ENV NPM_CONFIG_UPDATE_NOTIFIER=false
 
 COPY package.json package-lock.json ./
 COPY prisma ./prisma
@@ -17,4 +18,4 @@ COPY src ./src
 USER node
 EXPOSE 3000
 
-CMD ["sh", "-c", "npx prisma migrate deploy && exec node src/server.js"]
+CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy && exec node src/server.js"]

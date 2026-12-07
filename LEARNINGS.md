@@ -44,3 +44,9 @@
 - **สาเหตุ:** ค่า default ของ Prisma บน PostgreSQL คือ `timestamp without time zone`
 - **วิธีแก้:** ใส่ `@db.Timestamptz(3)` ให้ทุก `DateTime` แล้วสร้าง migration ใหม่ `use_timestamptz` (ไม่แก้ migration เดิม)
 - **บทเรียน:** อ่าน SQL ที่ ORM สร้างทุกครั้ง อย่าเชื่อว่ามันทำตามที่คิด; migration ที่รันแล้วเป็นประวัติ แก้โดยเพิ่ม migration ใหม่
+
+## 8. shutdown handler ทำงานซ้ำหลายครั้ง
+- **อาการ:** กด Ctrl+C ครั้งเดียวตอน `npm run dev` แต่ขึ้น `SIGINT received` 3 ครั้ง
+- **สาเหตุ:** มีโปรเซสซ้อน 3 ชั้น (npm → node --watch → server) Terminal ส่ง SIGINT ให้ทั้งกลุ่ม และตัวกลางส่งต่อให้ลูกอีก server จึงได้สัญญาณหลายครั้ง (ยืนยันโดยรัน `node --env-file=.env src/server.js` ตรงๆ แล้วขึ้นครั้งเดียว)
+- **วิธีแก้:** ใส่ flag `shuttingDown` ให้ handler ทำงานครั้งเดียว
+- **บทเรียน:** signal handler ต้อง idempotent เพราะสัญญาณมาซ้ำได้เสมอ ทั้งตอนพัฒนาและใน Docker

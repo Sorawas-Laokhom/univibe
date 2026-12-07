@@ -44,3 +44,9 @@
 - **สาเหตุ:** `CMD` ใช้ `npx` ซึ่งเรียก npm และ npm มี update notifier ที่ยิงไปถาม registry; `npx` ยังดาวน์โหลด package เองได้ถ้าหาในเครื่องไม่เจอ
 - **วิธีแก้:** เรียก `./node_modules/.bin/prisma` ตรงๆ และตั้ง `NPM_CONFIG_UPDATE_NOTIFIER=false`
 - **บทเรียน:** อ่าน log ตอนเริ่ม container ทุกบรรทัด ตอนรันจริงไม่ควรมีอะไรออกเน็ตโดยไม่จำเป็น; ลำดับบรรทัดใน Dockerfile มีผลกับ layer cache
+
+## 8. PR ถูก merge โดยขาดไฟล์ที่แก้แล้ว
+- **อาการ:** `gh pr create` เตือน "1 uncommitted change" และหลัง merge PR #3 ยังมี `M backend/docker-compose.yml` ค้างบน main
+- **สาเหตุ:** แก้ `docker-compose.yml` และทดสอบผ่าน แต่ไม่ได้ `git add` ไฟล์นั้น; Docker อ่านไฟล์จากเครื่อง ไม่ได้อ่านจาก git จึงทดสอบผ่านทั้งที่ commit ไม่ครบ
+- **วิธีแก้:** commit ไฟล์ที่ตกหล่นใน PR #4 ที่อ้างถึง #3 (ไม่แก้ PR เก่า)
+- **บทเรียน:** รัน `git status` ก่อน push ทุกครั้ง และอ่าน warning ของ `gh` ก่อน merge

@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import { prisma } from './lib/prisma.js';
+import authRouter from './routes/auth.js';
 
 const app = express();
 
@@ -17,6 +18,8 @@ app.get('/health', async (_req, res) => {
     res.status(503).json({ status: 'degraded', db: 'down' });
   }
 });
+
+app.use('/auth', authRouter);
 
 app.use((_req, res) => {
   res.status(404).json({ error: 'Not found' });

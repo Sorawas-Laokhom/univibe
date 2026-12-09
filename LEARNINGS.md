@@ -50,3 +50,9 @@
 - **สาเหตุ:** แก้ `docker-compose.yml` และทดสอบผ่าน แต่ไม่ได้ `git add` ไฟล์นั้น; Docker อ่านไฟล์จากเครื่อง ไม่ได้อ่านจาก git จึงทดสอบผ่านทั้งที่ commit ไม่ครบ
 - **วิธีแก้:** commit ไฟล์ที่ตกหล่นใน PR #4 ที่อ้างถึง #3 (ไม่แก้ PR เก่า)
 - **บทเรียน:** รัน `git status` ก่อน push ทุกครั้ง และอ่าน warning ของ `gh` ก่อน merge
+
+## 9. Prisma เตือนว่า config ใน package.json จะถูกเลิกใช้
+- **อาการ:** `npx prisma db seed` เตือน "package.json#prisma is deprecated and will be removed in Prisma 7" และแนะนำให้อัปเดตเป็น 8.0.0-rc
+- **สาเหตุ:** Prisma 6 อ่านคำสั่ง seed จาก `package.json` ส่วน Prisma 7 ขึ้นไปใช้ `prisma.config.ts`
+- **วิธีแก้:** ยังไม่ย้าย จะทำพร้อมการอัปเกรด Prisma 7 (ซึ่งต้องทำอยู่แล้วเพื่อปิด npm audit ข้อ 3); ไม่อัปเกรดเป็น rc
+- **บทเรียน:** deprecated ≠ พัง ให้จดเป็น tech debt และจัดกลุ่มงานที่ต้องทำพร้อมกัน แทนที่จะแก้ทีละ warning

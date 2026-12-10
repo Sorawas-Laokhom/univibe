@@ -24,7 +24,7 @@ const publicEventSelect = {
 };
 
 router.get('/', validate(listQuerySchema, 'query'), async (req, res) => {
-  const { q, category, from, to, page, limit } = req.validated.query;
+  const { q, category, from, to, order, page, limit } = req.validated.query;
 
   const where = { status: 'APPROVED' };
   if (category) where.category = category;
@@ -39,7 +39,7 @@ router.get('/', validate(listQuerySchema, 'query'), async (req, res) => {
     prisma.event.findMany({
       where,
       select: publicEventSelect,
-      orderBy: { startAt: 'asc' },
+      orderBy: { startAt: order },
       skip: (page - 1) * limit,
       take: limit,
     }),

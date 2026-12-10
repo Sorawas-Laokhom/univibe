@@ -56,3 +56,9 @@
 - **สาเหตุ:** Prisma 6 อ่านคำสั่ง seed จาก `package.json` ส่วน Prisma 7 ขึ้นไปใช้ `prisma.config.ts`
 - **วิธีแก้:** ยังไม่ย้าย จะทำพร้อมการอัปเกรด Prisma 7 (ซึ่งต้องทำอยู่แล้วเพื่อปิด npm audit ข้อ 3); ไม่อัปเกรดเป็น rc
 - **บทเรียน:** deprecated ≠ พัง ให้จดเป็น tech debt และจัดกลุ่มงานที่ต้องทำพร้อมกัน แทนที่จะแก้ทีละ warning
+
+## 10. gh pr checks --watch จบก่อน job ที่มี needs จะเริ่ม
+- **อาการ:** checks เขียว 2/2 แต่ merge ไม่ได้: "base branch policy prohibits the merge"
+- **สาเหตุ:** job docker มี `needs: backend` GitHub จะสร้าง check ของ docker หลัง backend ผ่านแล้วเท่านั้น `--watch` เลยเห็นแค่ 2 ตัวและจบก่อน ทำให้ merge ถูกสั่งตอน required check ยังไม่ผ่าน
+- - **แก้:** รอให้ `gh pr checks` ขึ้นครบ 3 ตัว (backend, docker, frontend) แล้วค่อย merge (`--required` ของ gh แสดงไม่ครบ เชื่อไม่ได้) หรือใช้ `--auto` ให้ GitHub merge เองเมื่อ required checks ผ่าน
+- **บทเรียน:** "ทุก check ที่เห็นผ่าน" ไม่เท่ากับ "ทุก check ที่ต้องผ่าน" branch protection คือด่านที่กันไว้จริง

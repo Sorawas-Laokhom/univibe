@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #fef1f4;
+  --color-brand-100: #fde3ea;
+  --color-brand-500: #f26b8a;
+  --color-brand-600: #e55b7a;
+  --color-brand-700: #c9405f;
+
+  --font-sans: "Noto Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Itim", "Noto Sans Thai", sans-serif;
+}

@@ -35,6 +35,7 @@ export const listQuerySchema = z.object({
   category: z.string().trim().max(50).optional(),
   from: isoDateTime.optional(),
   to: isoDateTime.optional(),
+  order: z.enum(['asc', 'desc']).default('asc'),
   ...pagination,
 });
 

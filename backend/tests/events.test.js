@@ -102,6 +102,19 @@ describe('GET /events (public)', () => {
     const res = await api().get(`/events/${id}`);
     expect(res.status).toBe(404);
   });
+
+    it('lists past events newest first when asked', async () => {
+    await createApproved({ title: 'Older', startAt: '2026-01-10T09:00:00+07:00', endAt: undefined });
+    await createApproved({ title: 'Newer', startAt: '2026-02-10T09:00:00+07:00', endAt: undefined });
+
+    const res = await api().get('/events').query({ to: '2026-03-01T00:00:00+07:00', order: 'desc' });
+    expect(res.body.data.map((e) => e.title)).toEqual(['Newer', 'Older']);
+  });
+
+  it('rejects an unknown sort order', async () => {
+    const res = await api().get('/events').query({ order: 'sideways' });
+    expect(res.status).toBe(400);
+  });
 });
 
 describe('ownership', () => {

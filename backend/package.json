@@ -8,7 +8,8 @@
     "dev": "node --watch --env-file=.env src/server.js",
     "start": "node src/server.js",
     "test:watch": "vitest",
-    "db:test:migrate": "node --env-file=.env.test node_modules/.bin/prisma migrate deploy"
+    "db:test:migrate": "node --env-file=.env.test node_modules/.bin/prisma migrate deploy",
+    "lint": "eslint ."
   },
   "keywords": [],
   "author": "",
@@ -27,6 +28,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "prisma": "^6.19.3",
     "supertest": "^7.3.2",
     "vitest": "^5.1.2"
@@ -34,7 +38,8 @@
   "allowScripts": {
     "prisma@6.19.3": true,
     "@prisma/client@6.19.3": true,
-    "@prisma/engines@6.19.3": true
+    "@prisma/engines@6.19.3": true,
+    "fsevents": false
   },
   "prisma": {
     "seed": "node --env-file=.env prisma/seed.js"

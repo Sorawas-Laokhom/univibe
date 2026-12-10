@@ -37,8 +37,8 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
 
   function logout() {
     tokenStore.clear();
-    queryClient.clear();
     queryClient.setQueryData(['me'], null);
+    queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== 'me' });
   }
 
   return (

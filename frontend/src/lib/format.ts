@@ -26,3 +26,12 @@ export function formatDuration(start: string, end: string | null) {
   const mins = minutes % 60;
   return [days && `${days} วัน`, hours && `${hours} ชั่วโมง`, mins && `${mins} นาที`].filter(Boolean).join(' ');
 }
+
+const BANGKOK_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+// "2026-12-20T09:00" (เวลาไทยจาก datetime-local) -> "2026-12-20T09:00:00+07:00"
+export const fromBangkokInput = (value: string) => `${value}:00+07:00`;
+
+// ISO จาก API -> "2026-12-20T09:00" ตามเวลาไทย สำหรับใส่ใน datetime-local
+export const toBangkokInput = (iso: string) =>
+  new Date(Date.parse(iso) + BANGKOK_OFFSET_MS).toISOString().slice(0, 16);

@@ -31,6 +31,10 @@ export interface OwnedEvent extends PublicEvent {
   updatedAt: string;
 }
 
+export interface AdminEvent extends OwnedEvent {
+  submittedBy: { id: string; name: string; email: string };
+}
+
 export interface Page<T> {
   data: T[];
   page: number;

@@ -58,6 +58,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: docker build -t univibe-api:ci backend
+      - run: docker build -t univibe-web:ci frontend
   frontend:
     runs-on: ubuntu-latest
     defaults:

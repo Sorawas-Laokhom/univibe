@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router';
 import logoMark from '../assets/brand/logo-mark.png';
+import { useReviewQueue } from '../lib/admin';
 import { useAuth } from '../lib/auth-context';
 import { UserIcon } from './icons';
 
@@ -9,6 +10,8 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
 
 export default function Layout() {
   const { user, logout } = useAuth();
+  const isAdmin = user?.role === 'ADMIN';
+  const pendingCount = useReviewQueue('PENDING', 1, isAdmin).data?.total ?? 0;
   const navigate = useNavigate();
   const menuRef = useRef<HTMLDetailsElement>(null);
   const closeMenu = () => menuRef.current?.removeAttribute('open');
@@ -47,15 +50,32 @@ export default function Layout() {
                 <details ref={menuRef} className="relative">
                   <summary
                     aria-label="เมนูบัญชี"
-                    className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full bg-brand-100 text-brand-700 hover:bg-brand-200 [&::-webkit-details-marker]:hidden"
+                    className="relative flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full bg-brand-100 text-brand-700 hover:bg-brand-200 [&::-webkit-details-marker]:hidden"
                   >
                     <UserIcon className="h-5 w-5" />
+                    {pendingCount > 0 && (
+                      <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full bg-accent-500 ring-2 ring-white" />
+                    )}
                   </summary>
                   <div className="absolute right-0 mt-2 w-60 rounded-2xl bg-white p-2 shadow-lg ring-1 ring-neutral-200">
                     <div className="px-3 py-2">
                       <p className="truncate font-medium">{user.name}</p>
                       <p className="truncate text-xs text-neutral-500">{user.email}</p>
                     </div>
+                    {isAdmin && (
+                      <Link
+                        to="/admin"
+                        onClick={closeMenu}
+                        className="flex items-center justify-between rounded-lg px-3 py-2 hover:bg-neutral-50"
+                      >
+                        ตรวจกิจกรรม
+                        {pendingCount > 0 && (
+                          <span className="rounded-full bg-accent-500 px-2 text-xs font-semibold text-white">
+                            {pendingCount}
+                          </span>
+                        )}
+                      </Link>
+                    )}
                     <Link to="/me/events" onClick={closeMenu} className="block rounded-lg px-3 py-2 hover:bg-neutral-50">
                       กิจกรรมของฉัน
                     </Link>

@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router';
 import Layout from './components/Layout';
 import RequireAuth from './components/RequireAuth';
+import AdminReviewPage from './pages/AdminReviewPage';
 import EditEventPage from './pages/EditEventPage';
 import EventDetailPage from './pages/EventDetailPage';
 import HomePage from './pages/HomePage';
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="events/new" element={<RequireAuth><SubmitEventPage /></RequireAuth>} />
         <Route path="me/events" element={<RequireAuth><MyEventsPage /></RequireAuth>} />
         <Route path="me/events/:id/edit" element={<RequireAuth><EditEventPage /></RequireAuth>} />
+        <Route path="admin" element={<RequireAuth role="ADMIN"><AdminReviewPage /></RequireAuth>} />
 
         <Route path="*" element={<NotFoundPage />} />
       </Route>

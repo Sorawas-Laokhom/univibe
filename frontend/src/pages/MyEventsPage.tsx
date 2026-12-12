@@ -1,16 +1,11 @@
 import { Link, useLocation } from 'react-router';
 import EventImage from '../components/EventImage';
-import type { EventStatus, OwnedEvent } from '../lib/api';
+import StatusBadge from '../components/StatusBadge';
+import type { OwnedEvent } from '../lib/api';
 import { categoryArt } from '../lib/categories';
 import { useDeleteEvent, useMyEvents } from '../lib/events';
 import { formatShortDate } from '../lib/format';
-import { primaryButton, secondaryButton } from '../lib/ui';
-
-const STATUS: Record<EventStatus, { label: string; className: string }> = {
-  PENDING: { label: 'รออนุมัติ', className: 'bg-amber-100 text-amber-800' },
-  APPROVED: { label: 'อนุมัติแล้ว', className: 'bg-emerald-100 text-emerald-800' },
-  REJECTED: { label: 'ไม่อนุมัติ', className: 'bg-red-100 text-red-700' },
-};
+import { dangerOutlineButton, primaryButton, secondaryButton } from '../lib/ui';
 
 export default function MyEventsPage() {
   const mine = useMyEvents();
@@ -62,7 +57,6 @@ export default function MyEventsPage() {
 }
 
 function MyEventRow({ event, deleting, onDelete }: { event: OwnedEvent; deleting: boolean; onDelete: () => void }) {
-  const status = STATUS[event.status];
   return (
     <li className="flex gap-4 rounded-2xl bg-white p-3 ring-1 ring-neutral-200 sm:p-4">
       <EventImage
@@ -72,7 +66,7 @@ function MyEventRow({ event, deleting, onDelete }: { event: OwnedEvent; deleting
       />
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${status.className}`}>{status.label}</span>
+          <StatusBadge status={event.status} />
           <span className="text-xs text-neutral-500">{formatShortDate(event.startAt)}</span>
         </div>
         <h2 className="line-clamp-2 font-semibold">{event.title}</h2>
@@ -91,7 +85,7 @@ function MyEventRow({ event, deleting, onDelete }: { event: OwnedEvent; deleting
           <button
             onClick={onDelete}
             disabled={deleting}
-            className={`${secondaryButton} text-red-600 ring-red-200 hover:bg-red-50`}
+            className={dangerOutlineButton}
           >
             {deleting ? 'กำลังลบ...' : 'ลบ'}
           </button>
